@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>라이프마케팅실 · 회의 최종 요약</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f0ece3;
+  --surface:#fff;
+  --border:#ddd8cc;
+  --borders:#c5bfb0;
+  --navy:#1a2744;
+  --navy2:#1a2a50;
+  --text:#1a2744;
+  --text2:#2a3a5a;
+  --text3:#7a7060;
+  --up:#0a6b45;
+  --upbg:#e6f4ee;
+  --dn:#b91c1c;
+  --dnbg:#fdeaea;
+  --nt:#5a6070;
+  --accent:#2356c4;
+  --amber:#92600a;
+}
+body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--text);font-size:13px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.num{font-family:'DM Mono',monospace}
+.up{color:var(--up)}.dn{color:var(--dn)}.nt{color:var(--nt)}
+
+/* ── 헤더 ── */
+.report-header{background:var(--navy);color:#fff;padding:26px 40px 22px}
+.rh-top{display:flex;justify-content:space-between;align-items:flex-start}
+.rh-tag{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:7px}
+.rh-title{font-size:22px;font-weight:700;letter-spacing:-.02em;color:#fff}
+.rh-sub{font-size:12px;color:rgba(255,255,255,.55);margin-top:4px}
+.rh-meta{text-align:right;font-size:11px;color:rgba(255,255,255,.4);line-height:1.9}
+.rh-meta b{color:rgba(255,255,255,.75);font-weight:500}
+
+/* ── 본문 ── */
+.body{padding:26px 40px;max-width:1100px;margin:0 auto}
+
+/* ── 섹션 헤더 ── */
+.sh{display:flex;align-items:center;gap:0;margin-bottom:18px;margin-top:28px}
+.sh:first-child{margin-top:0}
+.sp{background:var(--navy2);color:#fff;font-size:13px;font-weight:600;padding:9px 20px;border-radius:999px;white-space:nowrap;display:flex;align-items:center;gap:6px;flex-shrink:0}
+.sl{flex:1;height:1px;background:linear-gradient(to right,#b0aa9a,transparent)}
+
+/* ── 화이트 카드 ── */
+.wc{background:var(--surface);border-radius:14px;padding:22px 26px;box-shadow:0 1px 8px rgba(0,0,0,.07);margin-bottom:14px;border:1px solid var(--border)}
+.cst{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:700;color:var(--navy);margin-bottom:14px}
+.cst .ic{width:28px;height:28px;border-radius:8px;background:var(--navy2);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+
+/* ── KPI 카드 ── */
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:8px}
+.kpi-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 16px}
+.kpi-label{font-size:10px;color:var(--text3);letter-spacing:.04em;margin-bottom:5px}
+.kpi-val{font-size:22px;font-weight:700;color:var(--navy);font-family:'DM Mono',monospace}
+.kpi-delta{font-size:11px;margin-top:4px;color:var(--text3)}
+.tag{display:inline-block;font-size:9px;padding:1px 5px;border-radius:3px;margin-left:3px;vertical-align:middle;font-weight:500}
+.tag-w{background:#fef3c7;color:#92600a}.tag-i{background:#dbeafe;color:#1d4ed8}
+.tag-n{background:var(--dnbg);color:var(--dn)}.tag-p{background:var(--upbg);color:var(--up)}
+
+/* ── OKR 박스 ── */
+.og{display:grid;gap:10px;margin-bottom:14px}
+.og.c4{grid-template-columns:repeat(4,1fr)}.og.c5{grid-template-columns:repeat(5,1fr)}
+.og.c3{grid-template-columns:repeat(3,1fr)}.og.c2{grid-template-columns:1fr 1fr}
+.ob{border-radius:12px;padding:14px 16px;border:1px solid var(--border);background:var(--surface)}
+.ob.r{background:#fff5f5;border-color:#ffd6d6}.ob.g{background:#f0fdf4;border-color:#bbf7d0}
+.ob.b{background:#eff6ff;border-color:#bfdbfe}.ob.y{background:#fffbeb;border-color:#fde68a}
+.ob.gr{background:var(--surface);border-color:var(--border)}
+.ob .ol{font-size:10px;color:var(--text3);margin-bottom:5px;letter-spacing:.03em}
+.ob .ov{font-size:20px;font-weight:800;font-family:'DM Mono',monospace;color:var(--navy)}
+.ob.r .ov{color:#dc2626}.ob.g .ov{color:#16a34a}.ob.b .ov{color:#2563eb}.ob.y .ov{color:#92600a}
+.ob .os{font-size:11px;color:var(--text3);margin-top:3px}
+.ob .or2{font-size:11px;font-weight:600;margin-top:3px}
+.ob.r .or2{color:#dc2626}.ob.g .or2{color:#16a34a}.ob.b .or2{color:#2563eb}
+
+/* ── 레이아웃 ── */
+.vsub{font-size:12px;font-weight:700;color:var(--navy);padding:0 0 8px;border-bottom:1px solid var(--border);margin-bottom:12px;display:flex;align-items:center;gap:7px}
+.vsub::before{content:'';display:inline-block;width:3px;height:14px;background:#4d90fe;border-radius:2px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.vi{border-radius:10px;padding:12px 15px;margin-bottom:10px;border-left:4px solid;font-size:12px;line-height:1.75;color:var(--text)}
+.vi.r{background:#fff5f5;border-color:#ef4444}.vi.g{background:#f0fdf4;border-color:#22c55e}
+.vi.y{background:#fffbeb;border-color:#f59e0b}.vi.b{background:#eff6ff;border-color:#3b82f6}
+.vi b{font-weight:700;color:var(--navy)}
+
+/* ── 인사이트 박스 ── */
+.icc{background:#f5f2ec;border-radius:10px;padding:13px 15px;border:1px solid var(--border)}
+.icc .ict{font-size:10px;font-weight:700;color:var(--text3);letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px}
+
+/* ── 리스트 ── */
+.cl{list-style:none}
+.cl li{padding:2px 0 2px 14px;position:relative;font-size:12px;color:var(--text);line-height:1.65}
+.cl li::before{content:'·';position:absolute;left:3px;color:#4d90fe;font-weight:700}
+
+/* ── 배지 ── */
+.rb{display:inline-block;padding:2px 7px;border-radius:5px;font-size:11px;font-weight:700}
+.rb.g{background:#dcfce7;color:#15803d}.rb.b{background:#dbeafe;color:#1d4ed8}
+.rb.y{background:#fef9c3;color:#a16207}.rb.r{background:#fee2e2;color:#b91c1c}
+.rb.gr{background:#f0ece3;color:var(--text3)}.rb.n{background:#1a2a50;color:#fff}
+
+/* ── 인사이트 박스 ── */
+.ins-box{background:#eef2ff;border:1px solid #c7d5f5;border-left:3px solid var(--accent);border-radius:8px;padding:13px 16px;font-size:12px;line-height:1.9;color:var(--navy)}
+
+/* ── 데이터 테이블 ── */
+.dt{width:100%;border-collapse:collapse;font-size:12px}
+.dt thead tr{background:var(--navy2)}
+.dt thead th{padding:10px 13px;text-align:center;font-size:11px;font-weight:600;color:#fff;letter-spacing:.02em}
+.dt thead th:first-child{text-align:left;border-radius:7px 0 0 7px}
+.dt thead th:last-child{border-radius:0 7px 7px 0}
+.dt tbody td{padding:9px 13px;text-align:center;border-bottom:1px solid var(--border);font-size:12px;color:var(--text);background:var(--surface)}
+.dt tbody td:first-child{text-align:left;font-weight:500;color:var(--navy)}
+.dt tbody tr:hover:not(.dtt) td{background:#f7f4ef}
+.dtt td{background:var(--navy2)!important;color:#fff!important;font-weight:700;border-bottom:none}
+
+/* ── 논의사항 행 ── */
+.dr{display:flex;align-items:flex-start;gap:13px;padding:12px 0;border-bottom:1px solid var(--border)}
+.dr:last-child{border-bottom:none}
+.dn2{width:26px;height:26px;border-radius:8px;background:var(--navy2);color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.db .dtt2{font-weight:600;font-size:13px;margin-bottom:2px;color:var(--navy)}
+.db .dd{font-size:12px;color:var(--text3);line-height:1.6}
+.dtag{display:inline-block;padding:2px 7px;border-radius:5px;font-size:10px;font-weight:600;margin-left:5px;vertical-align:middle}
+.dtag.a{background:#fef3c7;color:#92600a}.dtag.t{background:#dbeafe;color:#1d4ed8}
+.dtag.u{background:#fee2e2;color:#b91c1c}.dtag.d{background:#dcfce7;color:#15803d}
+
+/* ── 플로우 ── */
+.flow{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:8px 0}
+.fs{background:#f0ece3;border:1px solid var(--border);border-radius:8px;padding:6px 11px;font-size:11px;font-weight:500;text-align:center;color:var(--text)}
+.fs b{display:block;font-size:10px;color:var(--text3);margin-bottom:1px}
+.fa{color:var(--text3);font-size:12px}
+
+/* ── 풋터 ── */
+.rfooter{margin-top:24px;padding-top:12px;border-top:1px solid var(--border);display:flex;justify-content:space-between;color:var(--text3);font-size:10px}
+@media print{
+  body{background:#f0ece3}
+  .wc,.kpi-card,.ob{break-inside:avoid}
+  .sh{margin-top:18px}
+}
+</style>
+</head>
+<body>
+
+<!-- ══ 헤더 ══ -->
+<div class="report-header">
+  <div class="rh-top">
+    <div>
+      <div class="rh-tag">Life Marketing · Weekly Summary</div>
+      <div class="rh-title">라이프마케팅실 회의 최종 요약</div>
+      <div class="rh-sub">자사몰 + 스마트스토어 통합 기준 · 2026년 4월 1~2주차</div>
+    </div>
+    <div class="rh-meta">
+      <div>보고 기간 <b>04/01 – 04/09</b></div>
+      <div>기준일 <b>2026. 04. 09</b></div>
+      <div>참조 문서 <b>5개 보고서</b></div>
+    </div>
+  </div>
+</div>
+
+<div class="body">
+
+  <!-- ══ 1. 1Q 실적 & 2Q 목표 ══ -->
+  <div class="sh">
+    <div class="sp">📊 1 · 4월 목표 &amp; 달성 현황</div>
+    <div class="sl"></div>
+  </div>
+
+  <div class="wc">
+    <div class="cst"><div class="ic">🎯</div>4월 목표 &amp; 달성 현황 (4/1~4/8 기준 · 자사몰+스마트스토어)</div>
+    <div class="og c3" style="margin-bottom:14px">
+      <div class="ob b">
+        <div class="ol">4월 매출 목표</div>
+        <div class="ov">17억</div>
+        <div class="os">월 목표 기준</div>
+      </div>
+      <div class="ob b">
+        <div class="ol">4월 공헌이익률 목표</div>
+        <div class="ov">15%</div>
+        <div class="os">공헌이익액 목표 2.55억</div>
+      </div>
+      <div class="ob b">
+        <div class="ol">4월 공헌이익액 목표</div>
+        <div class="ov">2.55억</div>
+        <div class="os">매출 17억 × CI율 15%</div>
+      </div>
+    </div>
+    <div class="og c3">
+      <div class="ob y">
+        <div class="ol">현재 매출 (4/1~4/8)</div>
+        <div class="ov">2.02억</div>
+        <div class="or2">달성률 11.9% <span style="font-size:10px;font-weight:400">(잔여 14.98억)</span></div>
+      </div>
+      <div class="ob r">
+        <div class="ol">현재 공헌이익률</div>
+        <div class="ov">5%</div>
+        <div class="or2">목표 대비 −10%p</div>
+      </div>
+      <div class="ob r">
+        <div class="ol">현재 공헌이익액</div>
+        <div class="ov">1,177만</div>
+        <div class="or2">달성률 4.6% <span style="font-size:10px;font-weight:400">(잔여 2.43억)</span></div>
+      </div>
+    </div>
+    <div class="vi b" style="margin-top:14px"><b>📌 반등 드라이브 전략</b> — 현재 목표 매출 달성을 위한 핵심 드라이버는 <b>목마사지베개 V2</b> 런칭 모멘텀과 <b>가정의달 프로모션 (4/20~5/26)</b>. 두 축을 중심으로 집중 드라이브 예정.</div>
+
+    <div class="vsub">SKU별 월별 매출 &amp; 공헌이익률 목표</div>
+    <table class="dt">
+      <thead>
+        <tr>
+          <th>제품</th>
+          <th>4월 매출</th><th>4월 CI율</th>
+          <th>5월 매출</th><th>5월 CI율</th>
+          <th>6월 매출</th><th>6월 CI율</th>
+          <th>비고</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr style="background:#f0ece3">
+          <td colspan="9" style="padding:7px 13px;font-size:11px;font-weight:700;color:var(--navy2);letter-spacing:.04em">▸ 마케팅 1팀</td>
+        </tr>
+        <tr>
+          <td style="padding-left:24px">목베개플러스 V1</td>
+          <td class="num">6.5억</td><td>10%</td>
+          <td class="num">6억</td><td>10%</td>
+          <td class="num">5.5억</td><td>10%</td>
+          <td></td>
+        </tr>
+        <tr>
+          <td style="padding-left:24px">목마사지베개 V2</td>
+          <td class="num">2억</td><td>10%</td>
+          <td class="num">3억</td><td>12%</td>
+          <td class="num">4억</td><td>15%</td>
+          <td><span class="rb b">신제품</span></td>
+        </tr>
+        <tr>
+          <td style="padding-left:24px">넥코어 목마사지 신제품</td>
+          <td>—</td><td>—</td>
+          <td>—</td><td>—</td>
+          <td class="num">일300만→500만</td><td>10%</td>
+          <td><span class="rb y">6/29 런칭</span></td>
+        </tr>
+        <tr style="background:#f0ece3">
+          <td colspan="9" style="padding:7px 13px;font-size:11px;font-weight:700;color:var(--navy2);letter-spacing:.04em">▸ 마케팅 3팀</td>
+        </tr>
+        <tr>
+          <td style="padding-left:24px">허리편한케어 V1</td>
+          <td class="num">8,000만</td><td>5%</td>
+          <td class="num">5,000만</td><td>5%</td>
+          <td class="num">5,000만</td><td>8%</td>
+          <td><span class="rb gr">재고소진 구조</span></td>
+        </tr>
+        <tr>
+          <td style="padding-left:24px">허리편한케어 V2</td>
+          <td class="num">1.5억</td><td>8%</td>
+          <td class="num">1.5억</td><td>10%</td>
+          <td class="num">3억</td><td>15%</td>
+          <td></td>
+        </tr>
+        <tr>
+          <td style="padding-left:24px">발편한케어 V1</td>
+          <td class="num">1.5억</td><td>8%</td>
+          <td class="num">1.5억</td><td>8%</td>
+          <td class="num">1억</td><td>8%</td>
+          <td><span class="rb gr">재고소진 구조</span></td>
+        </tr>
+        <tr>
+          <td style="padding-left:24px">발편한케어 V2</td>
+          <td class="num">5,000만</td><td class="up">40%</td>
+          <td class="num">5,000만</td><td>40%</td>
+          <td class="num">1억</td><td>30%</td>
+          <td></td>
+        </tr>
+        <tr>
+          <td style="padding-left:24px">골반마사지기 신제품</td>
+          <td>—</td><td>—</td>
+          <td class="num">9,000만</td><td>10%</td>
+          <td class="num">9,000만</td><td>10%</td>
+          <td><span class="rb y">5/11 런칭</span></td>
+        </tr>
+        <tr>
+          <td style="padding-left:24px">허리마사지기 V3 신제품</td>
+          <td>—</td><td>—</td>
+          <td>—</td><td>—</td>
+          <td class="num">일300만→500만</td><td>10%</td>
+          <td><span class="rb y">6/15 런칭</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ══ 2. 마케팅 1팀 ══ -->
+  <div class="sh">
+    <div class="sp">⚡ 2 · 마케팅 1팀 — 목베개플러스 V1 / V2</div>
+    <div class="sl"></div>
+  </div>
+
+  <div class="wc">
+    <div class="cst"><div class="ic">🛏️</div>목베개플러스 V1 — 4월 1주차 성과 (03/30~04/05)</div>
+    <div class="og c4" style="margin-bottom:18px">
+      <div class="ob g">
+        <div class="ol">4월 1주차 매출</div>
+        <div class="ov">8,298만</div>
+        <div class="or2">전주 대비 +22.2% ↑</div>
+      </div>
+      <div class="ob g">
+        <div class="ol">공헌이익</div>
+        <div class="ov">+265만</div>
+        <div class="or2">3주 연속 마이너스 → 흑자 전환</div>
+      </div>
+      <div class="ob g">
+        <div class="ol">제품 ROAS</div>
+        <div class="ov">1.55</div>
+        <div class="or2">전주 1.12 → +0.43 개선</div>
+      </div>
+      <div class="ob g">
+        <div class="ol">반품율</div>
+        <div class="ov">5%</div>
+        <div class="or2">전주 20% → 대폭 개선</div>
+      </div>
+    </div>
+
+    <div class="vsub">주차별 추이</div>
+    <table class="dt" style="margin-bottom:16px">
+      <thead>
+        <tr><th>주차</th><th>총 매출</th><th>공헌이익</th><th>공헌이익률</th><th>제품 ROAS</th><th>광고비</th><th>취소율</th><th>반품율</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>3월 1주</td><td class="num">1.26억</td><td class="num up">+911만</td><td class="up">+7%</td><td class="num">1.62</td><td class="num">7,759만</td><td>11%</td><td>6%</td></tr>
+        <tr><td>3월 2주</td><td class="num">1.22억</td><td class="num dn">-162만</td><td class="dn">-1%</td><td class="num">1.47</td><td class="num">8,308만</td><td>11%</td><td>11%</td></tr>
+        <tr><td>3월 3주</td><td class="num">1.07억</td><td class="num dn">-982만</td><td class="dn">-9%</td><td class="num">1.30</td><td class="num">8,235만</td><td>10%</td><td>9%</td></tr>
+        <tr><td>3월 4주</td><td class="num">6,793만</td><td class="num dn">-1,463만</td><td class="dn">-22%</td><td class="num">1.12</td><td class="num">2,475만</td><td>10%</td><td>20%</td></tr>
+        <tr class="dtt"><td>4월 1주 ★</td><td class="num">8,298만</td><td class="num">+265만</td><td>+3%</td><td class="num">1.55</td><td class="num">5,092만</td><td>8%</td><td>5%</td></tr>
+      </tbody>
+    </table>
+
+    <div class="vsub">매체별 ROAS 현황</div>
+    <div class="og c4" style="margin-bottom:16px">
+      <div class="ob g">
+        <div class="ol">META ROAS</div>
+        <div class="ov">1.43</div>
+        <div class="or2">전주 1.17 → +0.26 반등</div>
+      </div>
+      <div class="ob g">
+        <div class="ol">GFA ROAS</div>
+        <div class="ov">1.40</div>
+        <div class="or2">전주 1.26 → +0.14 개선</div>
+      </div>
+      <div class="ob y">
+        <div class="ol">구글 ROAS</div>
+        <div class="ov">1.34</div>
+        <div class="os">소규모 운영 · 고재방문 주의</div>
+      </div>
+      <div class="ob r">
+        <div class="ol">틱톡 ROAS</div>
+        <div class="ov">1.04</div>
+        <div class="or2">미달 · 소재 정리 필요</div>
+      </div>
+    </div>
+
+    <div class="g2">
+      <div>
+        <div class="vsub">고효율 신규 캠페인 (4/1 투입)</div>
+        <div class="vi g"><b>뒷목통증두통 캠페인</b> — ROAS 2.39 · 신규 모수 유입 우수. CPM 부담에도 전환 효율 상회.</div>
+        <div class="vi g"><b>청소년 페르소나 캠페인</b> — ROAS 2.05 · 페르소나 전환 즉시 유효 확인.</div>
+        <div class="vi b"><b>META 재방문율</b> 44.0% → 35.4% 개선 — 신규 모수 유입 회복 신호.</div>
+      </div>
+      <div>
+        <div class="vsub">OFF 권장 / 정리 필요 소재</div>
+        <div class="vi r"><b>부부 페르소나 계열</b> — ROAS 0.70 미달. 일부 소재 추이 관찰 후 정리.</div>
+        <div class="vi r"><b>목주름 캠페인</b> — ROAS 0.52 미달 + 재방문율 62% 과다. OFF 권장.</div>
+        <div class="vi y"><b>수면장애 캠페인</b> — ROAS 1.26 / CPM 52,435원 과다 · 재방문 62% → 모니터링.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wc">
+    <div class="cst"><div class="ic">🆕</div>목마사지베개 V2 — 신제품 드라이브</div>
+    <div class="flow" style="margin-bottom:16px">
+      <div class="fs"><b>기획</b>3/30 완료</div>
+      <div class="fa">→</div>
+      <div class="fs"><b>VI 촬영</b>4/1 박연·김진호</div>
+      <div class="fa">→</div>
+      <div class="fs"><b>납품</b>4/7</div>
+      <div class="fa">→</div>
+      <div class="fs"><b>쇼핑라이브 런칭</b>4/7 완료 ✅</div>
+      <div class="fa">→</div>
+      <div class="fs"><b>CRM 연계</b>4/13 예정</div>
+    </div>
+    <div class="icc">
+      <div class="ict">💡 전략 포인트</div>
+      <ul class="cl">
+        <li>DA 소재 — 기존 목베개플러스 소구 구조 참고 + 마사지·이완 차별화 훅 (퍼포팀)</li>
+        <li>SA (네이버) — 키워드 재설계 · 파워링크 개편 · 브랜드검색 기획 (퍼포팀)</li>
+        <li>바이럴 — 원정대 무상 시딩 · 골반마사지기 동시 진입 (D2C팀)</li>
+        <li>자사몰 — 4월 리뉴얼 페이지 연동 (D2C팀) · 4/20 가정의달 행사 예정</li>
+        <li><b>주의</b> — 기존 목베개플러스와 소구 중복 방지 필수. 마사지·이완 측면 차별화로 중복 오디언스 최소화.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ══ 3. 마케팅 2팀 ══ -->
+  <div class="sh">
+    <div class="sp">🔬 3 · 마케팅 2팀 — 우희강</div>
+    <div class="sl"></div>
+  </div>
+
+  <div class="wc">
+    <div class="cst"><div class="ic">📊</div>4월 1주차 팀 KPI (04/01~04/07)</div>
+    <div class="kpi-grid" style="margin-bottom:16px">
+      <div class="kpi-card">
+        <div class="kpi-label">총 광고비 <span class="tag tag-p">+42% WoW</span></div>
+        <div class="kpi-val">1,661만</div>
+        <div class="kpi-delta">Meta 1,247만 / GFA 285만 / 기타 129만</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Meta 아임웹 ROAS</div>
+        <div class="kpi-val up">130%</div>
+        <div class="kpi-delta">GA ROAS 79.5% (참고)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">GFA 매체 ROAS</div>
+        <div class="kpi-val up">104%</div>
+        <div class="kpi-delta">CTR 0.67%</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">소재 제작 (금주 업로드)</div>
+        <div class="kpi-val">31건</div>
+        <div class="kpi-delta">VI 10 / VI 후킹베리 15 / 후킹베리 6</div>
+      </div>
+    </div>
+
+    <div class="vsub">SKU별 성과</div>
+    <table class="dt" style="margin-bottom:16px">
+      <thead>
+        <tr><th>SKU</th><th>광고비</th><th>WoW</th><th>아임웹 ROAS</th><th>GA ROAS</th><th>GFA 매체</th><th>Meta CTR</th><th>빈도</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>목베개플러스</td><td class="num">969만</td><td class="up">+16.2%</td><td class="num up">154.2% ✓</td><td class="num">97.4%</td><td class="num">104.2%</td><td>1.5%</td><td>0.5</td></tr>
+        <tr><td>발편한케어</td><td class="num">434만</td><td class="up">+51.3%</td><td class="num up">134.6%</td><td class="num">70.8%</td><td>—</td><td>2.5%</td><td>0.9</td></tr>
+        <tr><td>허리편한케어</td><td class="num">259만</td><td class="up">+1714%</td><td class="num dn">66.8% ✗</td><td class="num">50.8%</td><td>—</td><td>3.6%</td><td>1.2</td></tr>
+        <tr class="dtt"><td>전체</td><td class="num">1,661만</td><td>—</td><td class="num">130.0%</td><td class="num">79.5%</td><td class="num">104.2%</td><td>2.37%</td><td>0.75</td></tr>
+      </tbody>
+    </table>
+
+    <div class="g2">
+      <div>
+        <div class="vsub">킬콘 후보 소재 (아임웹 150% 이상)</div>
+        <ul class="cl">
+          <li><b>박연 V8 (목베개플러스)</b> — 아임웹 214.4% · 주간비 184만 · 심사 중</li>
+          <li><b>황은인 수면제베개 (목베개플러스)</b> — 아임웹 161.5% · 170만 · 심사 중</li>
+          <li><b>박연 발편한케어 V5</b> — 아임웹 158.4% · 107만 · 심사 중</li>
+        </ul>
+      </div>
+      <div>
+        <div class="vsub">🟡 의사결정 필요</div>
+        <div class="vi y"><b>ROAS 기준 정립 요청</b> — GA(87%) / 아임웹(159%) / 매체 3가지 혼재. GFA는 아임웹 집계 불가. 팀 공식 KPI 기준 결정 필요.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ 4. 마케팅 3팀 ══ -->
+  <div class="sh">
+    <div class="sp">📋 4 · 마케팅 3팀 — 허리·발편한·골반마사지기</div>
+    <div class="sl"></div>
+  </div>
+
+  <div class="wc">
+    <div class="cst"><div class="ic">📈</div>4월 월간 목표 달성 현황 (누적 · 2주차 기준)</div>
+    <table class="dt" style="margin-bottom:16px">
+      <thead>
+        <tr><th>제품</th><th>매출 목표</th><th>4월 실적</th><th>달성률</th><th>CI 목표</th><th>CI 실적</th><th>CI 달성률</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>발편한케어 V1</td><td class="num">1.5억</td><td class="num">2,878만</td><td class="dn num">19.2%</td><td class="num">1,200만</td><td class="num dn">-151만</td><td class="dn">적자</td></tr>
+        <tr><td>발편한케어 V2</td><td class="num">5,000만</td><td class="num">1,236만</td><td class="dn num">24.7%</td><td class="num">2,000만</td><td class="num up">+565만</td><td class="up">28.3%</td></tr>
+        <tr><td>발편한케어 TTL</td><td class="num">2억</td><td class="num">4,114만</td><td class="dn num">20.6%</td><td class="num">3,200만</td><td class="num up">+414만</td><td class="dn">12.9%</td></tr>
+        <tr><td>허리편한케어 V1</td><td class="num">8,000만</td><td class="num">1,231만</td><td class="dn num">15.4%</td><td class="num">400만</td><td class="num dn">-311만</td><td class="dn">적자</td></tr>
+        <tr><td>허리편한케어 V2</td><td class="num">1.5억</td><td class="num">3,999만</td><td class="dn num">26.7%</td><td class="num">1,200만</td><td class="num up">+310만</td><td class="dn">25.8%</td></tr>
+        <tr><td>허리편한케어 TTL</td><td class="num">2.3억</td><td class="num">5,230만</td><td class="dn num">22.7%</td><td class="num">1,600만</td><td class="num dn">-1만</td><td class="dn">적자</td></tr>
+        <tr class="dtt"><td>골반마사지기</td><td class="num">9,000만</td><td>런칭 전</td><td>—</td><td class="num">900만</td><td>—</td><td>5/11 런칭 예정</td></tr>
+      </tbody>
+    </table>
+
+    <div class="g2">
+      <div>
+        <div class="vsub">허리편한케어 개선 방향</div>
+        <div class="vi r"><b>4월 종합 공헌이익 적자</b> — V1 ROAS 131%로 급락. V2도 3월 283% → 4월 196%로 하락.</div>
+        <div class="vi y"><b>키성장 랜딩 (V1)</b> — 4/8 라이브 완료. 일예산 7만원 제한 후 전환율 관찰 중.</div>
+        <div class="vi b"><b>강주은 소재 (V2)</b> — 랜딩페이지 4/8 적용 완료. 4/15 메타 6건·틱톡 7건 라이브 예정.</div>
+        <div class="vi b"><b>소재 전략</b> — 단순 전문의 띠배너 X → 진료실·얼굴 노출로 시각적 신뢰감 전달.</div>
+      </div>
+      <div>
+        <div class="vsub">발편한케어 개선 방향</div>
+        <div class="vi g"><b>V2 집중 전략</b> — V2 구매 전환율이 V1 대비 4~5배 우수. V2 판매 증진 우선.</div>
+        <div class="vi y"><b>V1 가격 조정</b> — 히든링크 78,100원 최고 전환 → 현재 89,000원 전환율 낮음. PPL가 85,000원으로 조정 진행.</div>
+        <div class="vi r"><b>팀원 변경</b> — 의현님 4/3 퇴사 (연차 소진 후 4/8 촬영만 참여). 팀 운영·대시보드·2Q 계획 차주 보고 예정.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wc">
+    <div class="cst"><div class="ic">🦴</div>골반마사지기 신제품 — 런칭 준비 (5/11 목표)</div>
+    <div class="flow" style="margin-bottom:16px">
+      <div class="fs"><b>소스 촬영</b>4/8 완료 ✅</div>
+      <div class="fa">→</div>
+      <div class="fs"><b>추가 촬영</b>4/15 예정</div>
+      <div class="fa">→</div>
+      <div class="fs"><b>DA 소재 기획</b>4/20 예정</div>
+      <div class="fa">→</div>
+      <div class="fs"><b>미디어믹스안</b>4/27 예정</div>
+      <div class="fa">→</div>
+      <div class="fs"><b>SA 전략</b>4/29 예정</div>
+      <div class="fa">→</div>
+      <div class="fs"><b>광고 스탠바이</b>5/7 예정</div>
+      <div class="fa">→</div>
+      <div class="fs"><b>🚀 런칭</b>5/11 예정</div>
+    </div>
+    <div class="g2">
+      <div>
+        <div class="vsub">🦴 트랙 A · 골반 교정</div>
+        <ul class="cl">
+          <li>목베개플러스 고효율 소재 벤치마킹 → 골반 통증 소재 제작</li>
+          <li>인스타 유행 자가진단 테스트 연계 콘텐츠 (가스라이팅 느낌)</li>
+          <li>골반 교정 스트레칭 — 관리 목적 타겟 소재</li>
+        </ul>
+      </div>
+      <div>
+        <div class="vsub">🤱 트랙 B · 산후 관리</div>
+        <ul class="cl">
+          <li>산후 회복 스토리 — 골반 관리 골든타임 강조</li>
+          <li>산후 선물 콘텐츠 — 남편/가족이 산모에게 선물하는 영상</li>
+          <li>PA 소셜플랜 — 물리치료사·간호사·필라테스강사·요가강사 확대</li>
+          <li>산부인과·산후조리원 입점 협의 중 (MD팀) — 입점 불가 시 광고 소재에 단어 활용</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ 5. D2C팀 ══ -->
+  <div class="sh">
+    <div class="sp">🏢 5 · D2C팀 — CRM · UI/UX · PDP · 바이럴</div>
+    <div class="sl"></div>
+  </div>
+
+  <div class="wc">
+    <div class="cst"><div class="ic">📣</div>CRM 현황</div>
+    <div class="og c4" style="margin-bottom:16px">
+      <div class="ob g">
+        <div class="ol">3월 CRM ROAS</div>
+        <div class="ov">432%</div>
+        <div class="or2">▲92%p vs 2월(340%)</div>
+      </div>
+      <div class="ob g">
+        <div class="ol">3월 CRM 매출</div>
+        <div class="ov">4,233만</div>
+        <div class="os">구매 389건 · CVR 3.78%</div>
+      </div>
+      <div class="ob r">
+        <div class="ol">4월 2주차 ROAS</div>
+        <div class="ov">126%</div>
+        <div class="or2">▼322%p vs 3월(448%)</div>
+      </div>
+      <div class="ob r">
+        <div class="ol">4월 발송 모수</div>
+        <div class="ov">202,914</div>
+        <div class="or2">▼71% vs 3월(712,208)</div>
+      </div>
+    </div>
+
+    <div class="vsub">4월 주요 캠페인 성과</div>
+    <table class="dt" style="margin-bottom:16px">
+      <thead>
+        <tr><th>캠페인</th><th>유형</th><th>발송 모수</th><th>유입률</th><th>매출</th><th>ROAS</th><th>CVR</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>웰컴쿠폰팩 알림톡</td><td>상시</td><td class="num">487</td><td>7.60%</td><td class="num up">401,000</td><td class="num up">11,763%</td><td>10.81%</td></tr>
+        <tr><td>장바구니 5% 쿠폰</td><td>상시</td><td class="num">152</td><td>13.16%</td><td class="num up">356,116</td><td class="num up">10,649%</td><td>15.00%</td></tr>
+        <tr><td>주문서이탈 채널메세지</td><td>상시</td><td class="num">232</td><td>14.22%</td><td class="num up">381,900</td><td class="num up">7,482%</td><td>9.09%</td></tr>
+        <tr><td>봄맞이주말특가 (일회성)</td><td>일회성</td><td class="num">193,615</td><td>0.61%</td><td class="num">2,409,377</td><td class="num dn">75%</td><td>2.82%</td></tr>
+        <tr><td>90일미구매 채널메세지 ⚠️</td><td>상시</td><td class="num">3,593</td><td>0.00%</td><td class="num">0</td><td class="num dn">0%</td><td>0.00%</td></tr>
+        <tr class="dtt"><td>소계 (10개 캠페인)</td><td>—</td><td class="num">202,914</td><td>0.75%</td><td class="num">4,348,674</td><td class="num">126%</td><td>3.28%</td></tr>
+      </tbody>
+    </table>
+
+    <div class="ins-box">
+      📌 <b>4월 전략 전환 — 저비용 고효율 알림톡 중심으로 전환</b><br>
+      대규모 채널메세지 대비 알림톡(웰컴쿠폰팩·장바구니 쿠폰)이 ROAS 10,000% 이상의 월등한 효율 기록. 알림톡 중심 CRM 구조로 전환하여 광고비 효율 개선 추진.
+      마케팅 문자 비용(뿌리오 단가 vs 데이터라이즈) 비교 분석 필요.
+    </div>
+  </div>
+
+  <div class="wc">
+    <div class="cst"><div class="ic">🎨</div>자사몰 리뉴얼 (UI/UX) — 4월 완료 목표</div>
+    <div class="flow" style="margin-bottom:16px">
+      <div class="fs"><b>메인·목록 기획</b>완료 ✅</div>
+      <div class="fa">→</div>
+      <div class="fs"><b>시안 MO 확인</b>4/8 완료 ✅</div>
+      <div class="fa">→</div>
+      <div class="fs"><b>⭐ 실서버 반영</b>4/17 P/M</div>
+      <div class="fa">→</div>
+      <div class="fs"><b>가정의달 시작</b>4/19</div>
+      <div class="fa">→</div>
+      <div class="fs"><b>상세페이지 완료</b>4월 말</div>
+    </div>
+    <div class="vi y"><b>⚠️ 인력 지원 필요</b> — 웹디자인팀 1인 서브 역할 필요. 일정 내 완료를 위한 추가 지원 검토 요청.</div>
+  </div>
+
+  <div class="wc">
+    <div class="cst"><div class="ic">📢</div>바이럴 현황</div>
+    <div class="g2">
+      <div>
+        <div class="vsub">목마사지베개 V2 리뷰원정대</div>
+        <ul class="cl">
+          <li>1차 50명 — 4/7 업로드 완료 ✅ (키워드: 온가족·베개유목민·청소년·부모님선물)</li>
+          <li>2차 40명 — 4월 2~3주차 예정 (청소년 11명·직업군 17명·부모님선물 12명·맘 5명)</li>
+          <li>PR 기사 4/7 송출 완료 ✅</li>
+          <li>레뷰 네인플 10명 완료 · SEO 목베개플러스 1위(63건) · 직장인필수템 2위</li>
+        </ul>
+      </div>
+      <div>
+        <div class="vsub">발편한케어 V2 / IG 체험단</div>
+        <ul class="cl">
+          <li>IG 체험단 10건 — 총 노출수 13,765 / 도달수 1,223 / 인게이지먼트 112</li>
+          <li>SEO 홍콩여행준비물 블로그탭 5위 · 1박2일 해외여행 통합탭 2위 달성</li>
+          <li>골반마사지기 바이럴 방향 — 선물 받는 씬 (엄마→딸 / 남편→아내) 으로 수정</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ 6. 컨펌 · 논의사항 ══ -->
+  <div class="sh">
+    <div class="sp">💬 6 · 컨펌 &amp; 논의사항</div>
+    <div class="sl"></div>
+  </div>
+
+  <div class="wc">
+    <div class="dr">
+      <div class="dn2">1</div>
+      <div class="db">
+        <div class="dtt2">브랜드스토어 마케팅 이관 <span class="dtag a">논의</span><span class="dtag t">오늘 17:00 밋업</span></div>
+        <div class="dd" style="margin-bottom:10px">SOP 전달 및 인계 시작. 인계는 1팀에서 진행 예정.<br>
+        현재 이슈 — 공헌이익 마이너스가 없는 상황임에도 광고비 감액 요구가 반복적으로 접수되고 있으나, 확인 결과 실제 이슈 없음. 구연님과 금일 오후 5시 밋업 예정.</div>
+
+        <div class="vsub" style="margin-top:0">파악 상황 정리</div>
+
+        <div style="margin-bottom:10px">
+          <div style="font-size:11px;font-weight:700;color:var(--navy);margin-bottom:5px">① 운영 히스토리 — MD허브팀 운영 롤</div>
+          <ul class="cl">
+            <li>스마트스토어 관련 광고 업무 진행 예정</li>
+            <li><span class="rb y">검토</span> 올리브영 — 매출 임팩트 없어 미진행 의견 전달 예정. 단, 올리브영과의 영업 관계성을 위한 목적인지 여부 확인 필요</li>
+            <li><span class="rb b">협업 요청</span> 올리브영 <b>4월 가정의달 기프트세일</b> 메타광고 협업 요청 접수 — 진행 가능 여부 확인 필요
+              <div style="margin-top:7px;background:#f5f2ec;border-radius:8px;padding:9px 12px;border:1px solid var(--border)">
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px 16px;font-size:11.5px;color:var(--text)">
+                  <div><span style="color:var(--text3)">예산</span> &nbsp;총 30만원 (일 10만원)</div>
+                  <div><span style="color:var(--text3)">집행일</span> &nbsp;4/20(월) ~ 4/22(수)</div>
+                  <div><span style="color:var(--text3)">메인 품목</span> &nbsp;목편한케어 플라잉</div>
+                  <div><span style="color:var(--text3)">행사 스킴</span> &nbsp;마그네슘시너지크림 + 쇼핑백 증정</div>
+                  <div style="grid-column:1/-1"><span style="color:var(--text3)">진행 목적</span> &nbsp;4월 기프트 프로모션, 가정의달 매출 확장 및 수요 선점</div>
+                </div>
+              </div>
+            </li>
+            <li><span class="rb r">문제</span> 운영 시작 시기·콘텐츠 제작 관련 등 정리 안된 상황 → 정리 필요</li>
+          </ul>
+        </div>
+
+        <div style="margin-bottom:10px">
+          <div style="font-size:11px;font-weight:700;color:var(--navy);margin-bottom:5px">② SA 일예산 관련</div>
+          <ul class="cl">
+            <li><span class="rb r">문제</span> 스마트스토어 1일 예산 100만원 이슈 제기 — 실제 4/1~4/6 SA 스토어 발생 광고비 <span class="num">482,441원</span></li>
+            <li>해당 100만원 데이터 출처 확인 필요</li>
+            <li>SA 광고 매체 학습 및 이해도 선행 필요</li>
+          </ul>
+        </div>
+
+        <div>
+          <div style="font-size:11px;font-weight:700;color:var(--navy);margin-bottom:5px">③ 한시적 운영 방식</div>
+          <ul class="cl">
+            <li>마케팅 3팀에서 스마트스토어 관련 한시적 서포팅 진행</li>
+            <li>운영 의견·요청사항은 언제든 접수 예정</li>
+            <li>콘텐츠 제작의 경우 마케팅 2팀 협조 필요</li>
+            <li><span class="rb y">원칙</span> 의사결정 근거의 정확성 확보 필수</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="dr">
+      <div class="dn2">2</div>
+      <div class="db">
+        <div class="dtt2">2Q 월별 목표 수치 재수립 <span class="dtag a">논의</span></div>
+        <div class="dd">기존 기조에 맞춰 수정했으나, 관련하여 함께 논의가 필요한 상황. 신제품 드랍·방향 변경, V1&amp;V2 전략 수정 등이 있기에 분기 목표는 매번 합의하여 확정하고, 각 팀 월별 수치는 지속적으로 밸런스 맞춰 수정하는 방식으로 운영 제안.</div>
+      </div>
+    </div>
+    <div class="dr">
+      <div class="dn2">3</div>
+      <div class="db">
+        <div class="dtt2">마케팅 3팀 류선주님 D2C팀 내부 디자이너 흡수 <span class="dtag t">일정 컨펌</span></div>
+        <div class="dd">금번 1팀 조직 개편 시 같이 진행. 일정 컨펌 요청.</div>
+      </div>
+    </div>
+    <div class="dr">
+      <div class="dn2">4</div>
+      <div class="db">
+        <div class="dtt2">CRM 마케팅 문자(LMS) 활용 검토 <span class="dtag t">검토</span></div>
+        <div class="dd">문자 진행으로 CRM 채널 다변화를 주려는 부분에 대한 검토 요청.</div>
+      </div>
+    </div>
+    <div class="dr">
+      <div class="dn2">5</div>
+      <div class="db">
+        <div class="dtt2">UI/UX 메인 숏츠 플레이 툴 비용 컨펌 <span class="dtag u">컨펌</span></div>
+        <div class="dd">월 50,000 PV(클릭 → 플레이 기준) 기준 월 20만 원 수준. 비용 컨펌 시 계약 진행 예정.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="rfooter">
+    <span>라이프마케팅실 · 자사몰 + 스마트스토어 통합 · 취소/반품 차감 후 순매출 기준</span>
+    <span>2026. 04. 09 작성</span>
+  </div>
+</div>
+
+</body>
+</html>
